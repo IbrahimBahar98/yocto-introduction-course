@@ -1,0 +1,3 @@
+$ file hello libmessage.so
+hello:         ELF 64-bit LSB pie executable, ARM aarch64, version 1 (SYSV), dynamically linked, interpreter /lib/ld-linux-aarch64.so.1, BuildID[sha1]=b71df8dba839e74f27c9d8714d45b0d406428d1c, for GNU/Linux 3.7.0, not stripped
+libmessage.so: ELF 64-bit LSB shared object, ARM aarch64, version 1 (SYSV), dynamically linked, BuildID[sha1]=4585cb711a405dba4ea9dba5afd1e3b7061b0895, not stripped

@@ -1,0 +1,36 @@
+# ==============================================================================
+# Required host-side build and verification commands (x86_64 Linux host, Bash)
+# ==============================================================================
+
+# 1. Environment setup (override CROSS_COMPILE=aarch64-linux- for Bootlin toolchain)
+export CROSS_COMPILE="${CROSS_COMPILE:-aarch64-linux-gnu-}"
+
+# 2. Enter the project directory (works from repo root or inside hello-shared/)
+if [ -d hello-shared ]; then cd hello-shared; fi
+
+# 3. Verify cross-compiler availability and version
+"${CROSS_COMPILE}gcc" --version
+
+# 4. Clean previous outputs and build libmessage.so and hello from source
+make clean
+make
+
+# 5. Verify both artifacts are AArch64 ELF binaries
+file hello libmessage.so
+
+# 6. Inspect dynamic dependencies (NEEDED, SONAME) and runtime search path (RUNPATH)
+"${CROSS_COMPILE}readelf" -d hello
+"${CROSS_COMPILE}readelf" -d libmessage.so
+
+# 7. Inspect dynamic symbols (print_message UND in hello, defined in libmessage.so; puts UND in libmessage.so)
+"${CROSS_COMPILE}readelf" --dyn-syms -W hello
+"${CROSS_COMPILE}readelf" --dyn-syms -W libmessage.so
+
+# 8. Inspect ELF program headers and dynamic loader interpreter path
+"${CROSS_COMPILE}readelf" -l -W hello
+
+# ==============================================================================
+# Optional ARM64 hardware commands (NOT executed by automated host-side verifier)
+# ==============================================================================
+# scp hello libmessage.so <user>@<target-ip>:/tmp/hello-shared/
+# ssh <user>@<target-ip> 'cd /tmp/hello-shared && ./hello'
